@@ -5,3 +5,4 @@ evidence/raw/
 *.tgz
 .env
 *.pem
+.tmp/
