@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="Panel de conciliación de dsh-bankrec: seis filas del banco a la izquierda y seis del GL a la derecha, emparejadas 1:1 por importe exacto y una diferencia de fechas de hasta 3 días; cinco pares llevan la diferencia en verde; TRANSFER-01 y TRANSFER-02 quedan sin conciliar por 5 días; el panel cierra con las pestañas Bank 6 / GL 6 / Matches 5">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="Panel de conciliación de dsh-bankrec: seis filas del banco a la izquierda y seis del GL a la derecha, emparejadas 1:1 por importe exacto y una diferencia de fechas de hasta 3 días; cinco pares llevan la diferencia en verde; TRANSFER-01 y TRANSFER-02 quedan sin conciliar por 5 días; el panel cierra con las pestañas Bank 6 / GL 6 / Matches 5">
 </picture>
 
 # dsh-bankrec
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-bankrec
 - **No adecuado para**: ajustes automáticos de asientos o reescrituras hacia un banco o ERP; este paquete solo comprueba en local y no toma por ti la decisión de aprobación.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="Estructura de dsh-bankrec: el lado del banco (CSV / CAMT.053/054 / MT940) y el lado GL (CSV) se ingieren en la tabla local transactions; la MATCH GATE consume pares 1:1 por amount_cents exacto y una diferencia de fechas de hasta 3 días, y escribe 5 coincidencias; los pares aceptados se exportan a un xlsx con Bank / GL / Matches; dos raíles de frontera: filas sin conciliar (TRANSFER-01 / TRANSFER-02, 5 días) y la identidad de saldo CAMT de solo lectura (1000.00 + 820.00 = 1820.00, diff 0.00)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="Estructura de dsh-bankrec: el lado del banco (CSV / CAMT.053/054 / MT940) y el lado GL (CSV) se ingieren en la tabla local transactions; la MATCH GATE consume pares 1:1 por amount_cents exacto y una diferencia de fechas de hasta 3 días, y escribe 5 coincidencias; los pares aceptados se exportan a un xlsx con Bank / GL / Matches; dos raíles de frontera: filas sin conciliar (TRANSFER-01 / TRANSFER-02, 5 días) y la identidad de saldo CAMT de solo lectura (1000.00 + 820.00 = 1820.00, diff 0.00)">
 </picture>
 
 ## Instalación en tres pasos
@@ -136,11 +136,11 @@ O ejecútalo tú mismo (una ejecución real; la captura proviene de este comando
 node samples/quickstart/run.mjs
 ```
 
-![Salida real del quickstart de dsh-bankrec](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-bankrec](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/quickstart.png)
 
 *Muestra sintética → patrón oro `samples/quickstart/expected/result.json`; comando y hashes en `screenshots.json`.*
 
-![Salida real del quickstart de dsh-bankrec](docs/assets/dsh-bankrec-demo.gif)
+![Salida real del quickstart de dsh-bankrec](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

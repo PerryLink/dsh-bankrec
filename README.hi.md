@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="dsh-bankrec मिलान बोर्ड: बाएँ बैंक की छह पंक्तियाँ और दाएँ GL की छह पंक्तियाँ, सटीक राशि और 3 दिनों तक की तिथि अंतर से 1:1 मिलान; पाँच जोड़ों पर हरा अंतर चिह्न; TRANSFER-01 और TRANSFER-02 पाँच दिन के अंतर से अमिलान; अंत में Bank 6 / GL 6 / Matches 5 शीट टैब">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="dsh-bankrec मिलान बोर्ड: बाएँ बैंक की छह पंक्तियाँ और दाएँ GL की छह पंक्तियाँ, सटीक राशि और 3 दिनों तक की तिथि अंतर से 1:1 मिलान; पाँच जोड़ों पर हरा अंतर चिह्न; TRANSFER-01 और TRANSFER-02 पाँच दिन के अंतर से अमिलान; अंत में Bank 6 / GL 6 / Matches 5 शीट टैब">
 </picture>
 
 # dsh-bankrec
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-bankrec
 - **किसके लिए नहीं**: स्वचालित पोस्टिंग समायोजन या बैंक/ERP में वापस-लेखन; यह पैकेज केवल स्थानीय जाँच करता है और आपके लिए अनुमोदन निर्णय नहीं लेता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec संरचना: बैंक पक्ष (CSV / CAMT.053/054 / MT940) और GL पक्ष (CSV) स्थानीय transactions तालिका में इनजेस्ट होते हैं; MATCH GATE सटीक amount_cents और 3 दिनों तक के तिथि अंतर से जोड़े 1:1 उपभोग करता है और 5 मिलान लिखता है; स्वीकृत जोड़े Bank / GL / Matches xlsx में निर्यात होते हैं; नीचे दो सीमा पट्टियाँ: अमिलान पंक्तियाँ (TRANSFER-01 / TRANSFER-02, 5 दिन) और केवल-पठन CAMT शेष पहचान (1000.00 + 820.00 = 1820.00, diff 0.00)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec संरचना: बैंक पक्ष (CSV / CAMT.053/054 / MT940) और GL पक्ष (CSV) स्थानीय transactions तालिका में इनजेस्ट होते हैं; MATCH GATE सटीक amount_cents और 3 दिनों तक के तिथि अंतर से जोड़े 1:1 उपभोग करता है और 5 मिलान लिखता है; स्वीकृत जोड़े Bank / GL / Matches xlsx में निर्यात होते हैं; नीचे दो सीमा पट्टियाँ: अमिलान पंक्तियाँ (TRANSFER-01 / TRANSFER-02, 5 दिन) और केवल-पठन CAMT शेष पहचान (1000.00 + 820.00 = 1820.00, diff 0.00)">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -136,11 +136,11 @@ dsh plugin --profile <profile> add dsh-bankrec
 node samples/quickstart/run.mjs
 ```
 
-![dsh-bankrec quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-bankrec quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/quickstart.png)
 
 *सिंथेटिक नमूना → गोल्डन `samples/quickstart/expected/result.json`; कमांड और हैश `screenshots.json` में।*
 
-![dsh-bankrec quickstart का वास्तविक आउटपुट](docs/assets/dsh-bankrec-demo.gif)
+![dsh-bankrec quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-bankrec-hero-zh-light.webp" width="100%" alt="dsh-bankrec 配对看板：左侧 BANK 六行与右侧 GL 六行按金额完全相同、日期差 ≤3 天逐笔 1:1 勾对，5 对带绿色日期差；TRANSFER-01 与 TRANSFER-02 相差 5 天未达；底部 Bank 6 / GL 6 / Matches 5 三张表页签">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-zh-light.webp" width="100%" alt="dsh-bankrec 配对看板：左侧 BANK 六行与右侧 GL 六行按金额完全相同、日期差 ≤3 天逐笔 1:1 勾对，5 对带绿色日期差；TRANSFER-01 与 TRANSFER-02 相差 5 天未达；底部 Bank 6 / GL 6 / Matches 5 三张表页签">
 </picture>
 
 # dsh-bankrec
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-bankrec
 - **不适合**：需要自动调账、回写银行或 ERP 的场景；本包只做本地核对，不替你做审批结论。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec 结构：BANK 侧（CSV / CAMT.053/054 / MT940）与 GL 侧（CSV）分别入库到本地 transactions 表；MATCH GATE 按 amount_cents 完全相同、|日期差| ≤3 天逐笔 1:1 消费，5 对命中并写入 matches；右侧导出 Bank / GL / Matches 三表 xlsx；底部两条边界：未达行（TRANSFER-01 / TRANSFER-02，5 天 > 3 天）与 CAMT 余额恒等（1000.00 + 820.00 = 1820.00，diff 0.00，只读）">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec 结构：BANK 侧（CSV / CAMT.053/054 / MT940）与 GL 侧（CSV）分别入库到本地 transactions 表；MATCH GATE 按 amount_cents 完全相同、|日期差| ≤3 天逐笔 1:1 消费，5 对命中并写入 matches；右侧导出 Bank / GL / Matches 三表 xlsx；底部两条边界：未达行（TRANSFER-01 / TRANSFER-02，5 天 > 3 天）与 CAMT 余额恒等（1000.00 + 820.00 = 1820.00，diff 0.00，只读）">
 </picture>
 
 ## 三步上手
@@ -136,11 +136,11 @@ dsh plugin --profile <profile> add dsh-bankrec
 node samples/quickstart/run.mjs
 ```
 
-![dsh-bankrec quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-bankrec quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/quickstart.png)
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与哈希见 `screenshots.json`。*
 
-![dsh-bankrec quickstart 真实运行输出](docs/assets/dsh-bankrec-demo.gif)
+![dsh-bankrec quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="dsh-bankrec match board: six BANK rows on the left and six GL rows on the right, matched 1:1 by exact amount and a date delta within three days; five pairs carry green delta chips; TRANSFER-01 and TRANSFER-02 are five days apart and stay unmatched; the board closes with Bank 6 / GL 6 / Matches 5 sheet tabs">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="dsh-bankrec match board: six BANK rows on the left and six GL rows on the right, matched 1:1 by exact amount and a date delta within three days; five pairs carry green delta chips; TRANSFER-01 and TRANSFER-02 are five days apart and stay unmatched; the board closes with Bank 6 / GL 6 / Matches 5 sheet tabs">
 </picture>
 
 # dsh-bankrec
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-bankrec
 - **Not a fit**: automatic posting adjustments or write-backs to a bank or ERP; this package only checks locally and never makes the approval decision for you.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bankrec-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec structure: the BANK side (CSV / CAMT.053/054 / MT940) and the GL side (CSV) ingest into the local transactions table; the MATCH GATE consumes pairs 1:1 by exact amount_cents and a date delta within three days, writing five matches; accepted pairs become the Bank / GL / Matches xlsx workpaper; two boundary rails follow: unmatched rows (TRANSFER-01 / TRANSFER-02, five days apart) and the read-only CAMT balance identity (1000.00 + 820.00 = 1820.00, diff 0.00)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-flow-v5-light.svg" width="100%" alt="dsh-bankrec structure: the BANK side (CSV / CAMT.053/054 / MT940) and the GL side (CSV) ingest into the local transactions table; the MATCH GATE consumes pairs 1:1 by exact amount_cents and a date delta within three days, writing five matches; accepted pairs become the Bank / GL / Matches xlsx workpaper; two boundary rails follow: unmatched rows (TRANSFER-01 / TRANSFER-02, five days apart) and the read-only CAMT balance identity (1000.00 + 820.00 = 1820.00, diff 0.00)">
 </picture>
 
 ## Three-step setup
@@ -136,11 +136,11 @@ Or run it yourself (a real run; the screenshot comes from this command):
 node samples/quickstart/run.mjs
 ```
 
-![Real dsh-bankrec quickstart output](docs/assets/quickstart.png)
+![Real dsh-bankrec quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/quickstart.png)
 
 *Synthetic sample → golden `samples/quickstart/expected/result.json`; command and hashes in `screenshots.json`.*
 
-![Real dsh-bankrec quickstart output](docs/assets/dsh-bankrec-demo.gif)
+![Real dsh-bankrec quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
