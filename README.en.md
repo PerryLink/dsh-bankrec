@@ -11,7 +11,7 @@
 
 A bank-reconciliation plugin for DeepSeek Harness: ingest CSV, CAMT.053/054/056 and MT940, match 1:1, verify CAMT balances, and export a `Bank` / `GL` / `Matches` xlsx.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
