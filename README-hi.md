@@ -142,7 +142,7 @@ node samples/quickstart/run.mjs
 
 ![dsh-bankrec quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 fixture-आधारित उदाहरण: इनपुट [`fixtures/public/mit-camt/example-camt053-a.xml`](https://github.com/PerryLink/dsh-bankrec/blob/main/fixtures/public/mit-camt/example-camt053-a.xml) (सार्वजनिक MIT नमूना); कमांड `pnpm test`।
 

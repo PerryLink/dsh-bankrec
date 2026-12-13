@@ -130,7 +130,7 @@ Copy this prompt verbatim (the demo prompt from `package.json`):
 帮我用自带样例跑一次银行流水对账，告诉我匹配了几笔、还有哪几笔没对上，并导出三张表的底稿。
 ```
 
-Or run it yourself (a real run; the screenshot comes from this command):
+Or run it yourself (the screenshot is an illustrative mockup rendered from this command's output, not a real screenshot):
 
 ```sh
 node samples/quickstart/run.mjs
@@ -142,7 +142,7 @@ node samples/quickstart/run.mjs
 
 ![Real dsh-bankrec quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 Fixture-backed example: input [`fixtures/public/mit-camt/example-camt053-a.xml`](https://github.com/PerryLink/dsh-bankrec/blob/main/fixtures/public/mit-camt/example-camt053-a.xml) (public MIT sample); command `pnpm test`.
 
