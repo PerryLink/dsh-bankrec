@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-bankrec",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm run check"
+  ],
+  "renderer": "scripts/gen-readme-assets.py",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-bankrec-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:03:42.978Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-bankrec-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/toolview-bankrec-20261213/session.v4.jsonl",
+      "tool": "bankrec_match",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/spec-dsh-bankrec.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-l/scripts/capture-real-v3.mjs <token-url-file> toolview-bankrec-20261213 bankrec_match docs/assets/dsh-bankrec-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"bankrec_match\"]",
+        "card_state_ok": "[data-tool=\"bankrec_match\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"bankrec_match\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 4 real tool calls (bankrec_ingest → bankrec_match → bankrec_export → bankrec_reconcile_camt); the capture expands the single [data-tool=\"bankrec_match\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"bankrec_match\" and the input account ACC-SYN-001 / period 2026-03",
+        "output section is the tool's real render() text: \"matched 5\"",
+        "the same fixture session contains the real outputs \"ingest bank=6 gl=6 skipped=0\", \"export 3 sheets\" and \"CAMT balance ok (0)\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "de3040a410ff9bc4488c9aef13d609aae8cb1bda6b1b8628a474b6f72bedba2e",
+      "image_bytes": 101909,
+      "alt": "dsh-bankrec real tool-result card: the bankrec_match call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real 1:1 match result (matched 5; the same turn also runs ingest with bank 6 / GL 6, exports the 3-sheet workpaper and passes the CAMT.053 balance check with a 0-cent difference)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the bankrec_match tool result from a fixture session built with the plugin's real outputs — ingest stores bank 6 / GL 6 rows, the 1:1 match reports matched 5 with unmatched bank 1 / GL 1, the export writes the Bank / GL / Matches workpaper, and the CAMT.053 balance check passes with a 0-cent difference. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-bankrec-tool-card-2026-12-13.png"
+}

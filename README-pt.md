@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="Painel de conciliação do dsh-bankrec: seis linhas do banco à esquerda e seis do GL à direita, conciliadas 1:1 por valor exato e diferença de datas de até 3 dias; cinco pares trazem a diferença em verde; TRANSFER-01 e TRANSFER-02 ficam sem conciliar por 5 dias; o painel fecha com as abas Bank 6 / GL 6 / Matches 5">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-bankrec: a chamada bankrec_match expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado do emparelhamento 1:1 (matched 5; no mesmo turno faz a ingestão bank 6 / GL 6, exporta o livro de 3 folhas e passa a verificação de saldo CAMT.053 com diferença de 0 cêntimos)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>bankrec_match</code> — no mesmo turno correm quatro chamadas reais por ordem: ingest (bank 6 linhas / GL 6 linhas), match (matched 5, não reconciliadas bank 1 / GL 1), export (livro Bank / GL / Matches) e a verificação de saldo CAMT.053 (passa, diferença de 0 cêntimos); o cartão aberto mostra a entrada do match <code>ACC-SYN-001</code> / <code>2026-03</code> e a saída <code>matched 5</code>. A sessão é um fixture construído a partir das saídas reais da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-bankrec
+
+Versão atual `0.2.9`.
 
 **Concilie extratos bancários com o GL linha a linha — linhas não conciliadas e uma planilha de trabalho de 3 abas, tudo na sua própria máquina.**
 
@@ -253,6 +254,8 @@ node scripts/acceptance.mjs                              # aceitação (11 linha
 pnpm run pack:check                                      # verificação dry-run do conteúdo publicado
 node samples/quickstart/run.mjs                          # reproduz a amostra sintética incluída
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-bankrec-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 O código TypeScript fica em `src/` (`src/core/` para parsing e conciliação, `src/plugin/` para a face do hospedeiro); a saída de build vai para `lib/`; as fixtures em `fixtures/`; a amostra incluída em `samples/quickstart/`. O hero e o diagrama de estrutura são gerados programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow e SVG escrito à mão; escreve `docs/assets/dsh-bankrec-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-bankrec-flow-v5-{light,dark}.svg`) e podem ser reexecutados com segurança.
 

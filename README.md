@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-zh-light.webp" width="100%" alt="dsh-bankrec 配对看板：左侧 BANK 六行与右侧 GL 六行按金额完全相同、日期差 ≤3 天逐笔 1:1 勾对，5 对带绿色日期差；TRANSFER-01 与 TRANSFER-02 相差 5 天未达；底部 Bank 6 / GL 6 / Matches 5 三张表页签">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-tool-card-2026-12-13.png" width="100%" alt="dsh-bankrec 真实工具结果卡片：DeepSeek Harness Web UI 中 bankrec_match 工具调用展开后的输入参数与工具真实返回的 1:1 勾对结果（matched 5；同一轮还有 ingest bank 6 / GL 6、三表底稿导出与 CAMT.053 余额核对通过、差额 0 分）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>bankrec_match</code> 工具结果的真实渲染——同一轮里四个真实调用依次是 ingest（bank 6 行 / GL 6 行）、match（matched 5，未达 bank 1 / GL 1）、export（Bank / GL / Matches 三张表）与 CAMT.053 余额核对（通过，差额 0 分）；展开的卡片显示 match 的输入 <code>ACC-SYN-001</code> / <code>2026-03</code> 与输出 <code>matched 5</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-bankrec
+
+当前版本 `0.2.9`。
 
 **把银行流水和总账按金额与日期逐笔勾对，输出未达行与三表底稿——全程本地，不联网。**
 
@@ -253,6 +254,8 @@ node scripts/acceptance.mjs                              # 验收（11 行），
 pnpm run pack:check                                      # 发布内容 dry-run 校验
 node samples/quickstart/run.mjs                          # 合成样例本地复现
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-bankrec-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 TypeScript 源码在 `src/`（`src/core/` 解析与匹配、`src/plugin/` 宿主面），构建产物在 `lib/`；fixture 在 `fixtures/`，随包样例在 `samples/quickstart/`。开头 hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python/Pillow + 手写 SVG，输出 `docs/assets/dsh-bankrec-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-bankrec-flow-v5-{light,dark}.svg`），可重复执行。
 

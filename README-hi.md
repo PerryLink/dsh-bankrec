@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-hero-en-light.webp" width="100%" alt="dsh-bankrec मिलान बोर्ड: बाएँ बैंक की छह पंक्तियाँ और दाएँ GL की छह पंक्तियाँ, सटीक राशि और 3 दिनों तक की तिथि अंतर से 1:1 मिलान; पाँच जोड़ों पर हरा अंतर चिह्न; TRANSFER-01 और TRANSFER-02 पाँच दिन के अंतर से अमिलान; अंत में Bank 6 / GL 6 / Matches 5 शीट टैब">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-bankrec/main/docs/assets/dsh-bankrec-tool-card-2026-12-13.png" width="100%" alt="dsh-bankrec का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में bankrec_match कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और 1:1 मिलान परिणाम (matched 5; उसी टर्न में ingest bank 6 / GL 6, तीन-शीट वर्कपेपर निर्यात और CAMT.053 शेष जाँच 0-सेंट अंतर के साथ पास)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>bankrec_match</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में चार वास्तविक कॉल क्रम से: ingest (bank 6 पंक्ति / GL 6 पंक्ति), match (matched 5, अनमैच्ड bank 1 / GL 1), export (Bank / GL / Matches वर्कपेपर) और CAMT.053 शेष जाँच (पास, 0-सेंट अंतर); खुला कार्ड match का इनपुट <code>ACC-SYN-001</code> / <code>2026-03</code> और आउटपुट <code>matched 5</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-bankrec
+
+वर्तमान संस्करण `0.2.9`।
 
 **बैंक स्टेटमेंट की GL से पंक्ति-दर-पंक्ति तुलना करें — बिना मिली पंक्तियाँ और 3-शीट वर्कपेपर, पूरी तरह आपकी अपनी मशीन पर।**
 
@@ -253,6 +254,8 @@ node scripts/acceptance.mjs                              # स्वीकृत
 pnpm run pack:check                                      # प्रकाशित-सामग्री dry-run जाँच
 node samples/quickstart/run.mjs                          # bundled सिंथेटिक नमूना दोबारा चलाएँ
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-bankrec-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 TypeScript स्रोत `src/` में हैं (`src/core/` पार्सिंग और मिलान के लिए, `src/plugin/` होस्ट फ़ेस के लिए); बिल्ड आउटपुट `lib/` में; fixtures `fixtures/` में; bundled नमूना `samples/quickstart/` में। hero और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) द्वारा प्रोग्रामेटिक रूप से बनते हैं (Python/Pillow और हस्तलिखित SVG; `docs/assets/dsh-bankrec-hero-{zh,en}-{light,dark}.webp` तथा `docs/assets/dsh-bankrec-flow-v5-{light,dark}.svg` लिखता है) और सुरक्षित रूप से दोबारा चलाए जा सकते हैं।
 

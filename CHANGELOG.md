@@ -48,6 +48,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-bankrec-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `bankrec_ingest` / `bankrec_match` / `bankrec_export` / `bankrec_reconcile_camt` output on `samples/quickstart/input` (bank 6 / GL 6 rows; matched 5 with unmatched bank 1 / GL 1; 3-sheet workpaper; CAMT.053 balance ok, difference 0 cents). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. The five READMEs also gain a current-version line (they had none). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed
