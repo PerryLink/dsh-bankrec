@@ -7,6 +7,21 @@ const asArray = (value: unknown): any[] => Array.isArray(value) ? value : value 
 const asObject = (value: unknown): any => value && typeof value === 'object' && !Array.isArray(value) ? value : undefined
 function scalar(value: unknown): string { if (value === null || value === undefined) return ''; if (typeof value !== 'object') return String(value); const o = value as any; return String(o['#text'] ?? ''); }
 function dateOf(entry: any): string { const d = scalar(entry.BookgDt?.Dt) || scalar(entry.BookgDt?.DtTm) || scalar(entry.ValDt?.Dt) || scalar(entry.ValDt?.DtTm); return d.slice(0, 10) }
+function direction(entry: any, index: number): number {
+  const indicator = scalar(entry?.CdtDbtInd).toUpperCase()
+  if (indicator === 'DBIT') return -1
+  if (indicator === 'CRDT') return 1
+  throw new BankrecError('E_BR_CSV_INVALID', `CAMT entry ${index} has no CdtDbtInd (DBIT/CRDT)`)
+}
+/** Collect references from every TxDtls, not just the first batch item. */
+function entryReferences(entry: any): string {
+  const refs: string[] = []
+  for (const detail of asArray(entry?.NtryDtls?.TxDtls)) {
+    const ref = scalar(detail?.Refs?.TxId) || scalar(detail?.Refs?.EndToEndId) || scalar(detail?.Refs?.InstrId) || scalar(detail?.RmtInf?.Ustrd) || scalar(detail?.RmtInf?.Strd?.CdtrRefInf?.Ref)
+    if (ref !== '' && !refs.includes(ref)) refs.push(ref)
+  }
+  return refs.join(' / ')
+}
 
 export function parseCamt(text: string, accountOverride?: string, evidenceSha?: string): TxnRecord[] {
   let root: any
@@ -21,12 +36,11 @@ export function parseCamt(text: string, accountOverride?: string, evidenceSha?: 
     if (!account) throw new BankrecError('E_BR_CSV_INVALID', 'CAMT statement has no account/IBAN')
     for (const [index, entry] of asArray(stmt?.Ntry).entries()) {
       const amount = scalar(entry?.Amt)
-      const sign = scalar(entry?.CdtDbtInd).toUpperCase() === 'DBIT' ? -1 : 1
+      const sign = direction(entry, index)
       const value = sign * cents(amount)
       const date = dateOf(entry)
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new BankrecError('E_BR_CSV_INVALID', `CAMT entry has no booking date (${index})`)
-      const details = entry?.NtryDtls?.TxDtls
-      const reference = scalar(entry?.AcctSvcrRef) || scalar(details?.Refs?.TxId) || scalar(details?.Refs?.EndToEndId) || scalar(details?.RmtInf?.Ustrd) || scalar(details?.RmtInf?.Strd?.CdtrRefInf?.Ref) || 'camt'
+      const reference = scalar(entry?.AcctSvcrRef) || entryReferences(entry) || 'camt'
       const period = date.slice(0, 7)
       out.push({ txn_id: txnId('camt', account, period, evidence, [date, value, reference, out.length]), account_id: account, period, side: 'bank', date, amount_cents: value, reference, evidence_sha256: evidence, created_at: new Date().toISOString() })
     }
@@ -48,7 +62,9 @@ export function parseCamtBalances(text: string): CamtBalance[] {
       const type = scalar(bal?.Tp?.CdOrPrtry?.Cd)
       const raw = scalar(bal?.Amt)
       if (!type || !raw) continue
-      const sign = scalar(bal?.CdtDbtInd).toUpperCase() === 'DBIT' ? -1 : 1
+      const indicator = scalar(bal?.CdtDbtInd).toUpperCase()
+      if (indicator !== 'CRDT' && indicator !== 'DBIT') throw new BankrecError('E_BR_CSV_INVALID', 'CAMT balance has no CdtDbtInd (DBIT/CRDT)')
+      const sign = indicator === 'DBIT' ? -1 : 1
       balances.push({ account, type, amount_cents: sign * cents(raw), date: scalar(bal?.Dt?.Dt) || scalar(bal?.Dt?.DtTm).slice(0, 10) })
     }
   }
@@ -71,12 +87,11 @@ export function parseCamt054(text: string, accountOverride?: string, evidenceSha
     const notificationId = scalar(notification?.Id) || 'ntfctn'
     for (const [index, entry] of asArray(notification?.Ntry).entries()) {
       const amount = scalar(entry?.Amt)
-      const sign = scalar(entry?.CdtDbtInd).toUpperCase() === 'DBIT' ? -1 : 1
+      const sign = direction(entry, index)
       const value = sign * cents(amount)
       const date = dateOf(entry)
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new BankrecError('E_BR_CSV_INVALID', `CAMT.054 entry has no booking date (${index})`)
-      const details = entry?.NtryDtls?.TxDtls
-      const reference = scalar(entry?.AcctSvcrRef) || scalar(details?.Refs?.TxId) || scalar(details?.Refs?.EndToEndId) || scalar(details?.RmtInf?.Ustrd)
+      const reference = scalar(entry?.AcctSvcrRef) || entryReferences(entry)
       const period = date.slice(0, 7)
       out.push({ txn_id: txnId('camt054', account, period, evidence, [date, value, reference, out.length]), account_id: account, period, side: 'bank', date, amount_cents: value, reference, evidence_sha256: evidence, created_at: new Date().toISOString() })
     }
