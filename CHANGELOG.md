@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.10] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups and release metadata refresh; DSH 0.3.x compatibility documentation alignment.
+
 ## [0.2.2] - 2026-11-22
 
 ### Changed
@@ -45,8 +53,6 @@
 ### Added
 
 - `bankrec_camt056_list`: read CAMT.056 payment cancellation requests (original transaction id, end-to-end id, reason code, account). Read-only; nothing is cancelled. Verified by `node --test test/*.test.mjs` (17/17).
-
-## [Unreleased]
 
 ## [0.2.9] - 2026-12-13
 

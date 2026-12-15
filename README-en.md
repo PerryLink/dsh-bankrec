@@ -6,7 +6,7 @@
 
 # dsh-bankrec
 
-Current version `0.2.9`.
+Current version `0.2.10`.
 
 **Reconcile bank statements against the GL row by row — unmatched rows plus a 3-sheet workpaper, entirely on your own machine.**
 
