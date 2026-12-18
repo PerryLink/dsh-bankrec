@@ -6,13 +6,13 @@
 
 # dsh-bankrec
 
-Current version `0.2.10`.
+Current version `0.2.11`.
 
 **Reconcile bank statements against the GL row by row — unmatched rows plus a 3-sheet workpaper, entirely on your own machine.**
 
 A bank-reconciliation plugin for DeepSeek Harness: ingest CSV, CAMT.053/054/056 and MT940, match 1:1, verify CAMT balances, and export a `Bank` / `GL` / `Matches` xlsx.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

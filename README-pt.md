@@ -6,13 +6,13 @@
 
 # dsh-bankrec
 
-Versão atual `0.2.10`.
+Versão atual `0.2.11`.
 
 **Concilie extratos bancários com o GL linha a linha — linhas não conciliadas e uma planilha de trabalho de 3 abas, tudo na sua própria máquina.**
 
 Um plugin de conciliação bancária para o DeepSeek Harness: ingestão de CSV, CAMT.053/054/056 e MT940, conciliação 1:1, verificação de saldos CAMT e exportação de um xlsx `Bank` / `GL` / `Matches`.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
