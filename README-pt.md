@@ -6,7 +6,7 @@
 
 # dsh-bankrec
 
-Versão atual `0.2.13`.
+Versão atual `0.2.14`.
 
 **Concilie extratos bancários com o GL linha a linha — linhas não conciliadas e uma planilha de trabalho de 3 abas, tudo na sua própria máquina.**
 
