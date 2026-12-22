@@ -38,6 +38,10 @@ dsh plugin --profile <profile> add dsh-bankrec
 
 > **Status: alpha / sintético público / parcial / não contabilizado / não GA.** Sem evidência de clientes, dados de clientes ou promessa de produção.
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **7,239** (2026-10-31 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-bankrec); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## O que é
 
 O `dsh-bankrec` ingere extratos bancários (CSV, CAMT.053/054/056, MT940) e CSV do GL num domínio de armazenamento local, concilia linhas 1:1 por valor exato e data dentro de ±3 dias, verifica abertura + lançamentos = fechamento do CAMT e exporta uma planilha de trabalho xlsx de 3 abas (`Bank` / `GL` / `Matches`). Tudo roda na sua máquina: sem rede, sem chamadas a modelos, sem uploads — e os arquivos originais nunca são modificados. As nove ferramentas usam o namespace `bankrec_*`; operações que gravam arquivos são marcadas R1 (escrita local), as somente leitura R0.
