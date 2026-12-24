@@ -6,13 +6,13 @@
 
 # dsh-bankrec
 
-वर्तमान संस्करण `0.2.14`।
+वर्तमान संस्करण `0.2.15`।
 
 **बैंक स्टेटमेंट की GL से पंक्ति-दर-पंक्ति तुलना करें — बिना मिली पंक्तियाँ और 3-शीट वर्कपेपर, पूरी तरह आपकी अपनी मशीन पर।**
 
 DeepSeek Harness के लिए बैंक-रिकंसिलिएशन प्लगइन: CSV, CAMT.053/054/056 और MT940 अंतर्ग्रहण, 1:1 मिलान, CAMT शेष सत्यापन, और `Bank` / `GL` / `Matches` xlsx निर्यात।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -183,7 +183,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>इंस्टॉल विफल हो जाए तो क्या करें?</summary>
 
-जाँचें कि DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` है, फिर नए `DSH_HOME` के साथ पुनः प्रयास करें; पूरे चरण [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में हैं।
+जाँचें कि DSH `>=0.4.0-alpha.1 <0.4.0 || >=0.4.0-alpha.1 <0.5.0-0` और Node `>=24.9.0 <25` है, फिर नए `DSH_HOME` के साथ पुनः प्रयास करें; पूरे चरण [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में हैं।
 
 </details>
 
@@ -228,7 +228,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| Harness | `dsh >=0.4.0-alpha.1 <0.4.0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | जहाँ भी DSH चले; केवल स्थानीय फ़ाइलें |
 | डेटा | नेटवर्क नहीं, मॉडल कॉल नहीं, अपलोड नहीं |

@@ -9,7 +9,7 @@
 ![dsh-bankrec tool result card in DeepSeek Harness Web UI](docs/assets/dsh-bankrec-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -92,7 +92,7 @@ No Schemastery config keys are required. See [docs/configuration.md](docs/config
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Runtime dependencies**: `fast-xml-parser`, `fflate`, `zod`
 

@@ -6,13 +6,13 @@
 
 # dsh-bankrec
 
-Versión actual `0.2.14`.
+Versión actual `0.2.15`.
 
 **Concilia los extractos bancarios con el GL fila a fila: filas sin conciliar y un papel de trabajo de 3 hojas, todo en tu propia máquina.**
 
 Un plugin de conciliación bancaria para DeepSeek Harness: ingesta de CSV, CAMT.053/054/056 y MT940, conciliación 1:1, verificación de saldos CAMT y exportación de un xlsx `Bank` / `GL` / `Matches`.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificación: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -183,7 +183,7 @@ Este plugin no tiene claves de configuración Schemastery: `cordis.patch.yml` so
 <details>
 <summary>¿La instalación falla? ¿Qué hago?</summary>
 
-Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Comprueba que DSH sea `>=0.4.0-alpha.1 <0.4.0 || >=0.4.0-alpha.1 <0.5.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -228,7 +228,7 @@ Solo se escribe `$DSH_HOME/storages/dsh-bankrec` (o el directorio al que apunte 
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| Harness | `dsh >=0.4.0-alpha.1 <0.4.0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Dondequiera que DSH se ejecute; solo archivos locales |
 | Datos | Sin red, sin llamada a modelos, sin subidas |
