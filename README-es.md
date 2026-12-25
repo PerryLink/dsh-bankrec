@@ -183,7 +183,7 @@ Este plugin no tiene claves de configuración Schemastery: `cordis.patch.yml` so
 <details>
 <summary>¿La instalación falla? ¿Qué hago?</summary>
 
-Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Comprueba que DSH sea `>=0.2.1-rc.3 <0.5.0-0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -228,7 +228,7 @@ Solo se escribe `$DSH_HOME/storages/dsh-bankrec` (o el directorio al que apunte 
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.5.0-0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Dondequiera que DSH se ejecute; solo archivos locales |
 | Datos | Sin red, sin llamada a modelos, sin subidas |
