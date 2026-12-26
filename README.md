@@ -33,9 +33,15 @@ dsh plugin --profile <profile> add dsh-bankrec
 2. 验证挂载并运行内置样例核对金标：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-bankrec
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-bankrec
+
 node samples/quickstart/run.mjs
 ```
+
+> **Windows CSV 编码提示**：从 Excel 或 WPS 导出银行/总账 CSV 时，请选择 **CSV UTF-8（逗号分隔）** 以防中文摘要乱码。
 
 3. 在对话中发送样例指令：
 

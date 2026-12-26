@@ -29,6 +29,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-bankrec
 dsh --profile <profile> --dump-config | grep dsh-bankrec
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-bankrec
 ```
 
 ## 自己复现

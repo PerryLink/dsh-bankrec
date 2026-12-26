@@ -1,12 +1,12 @@
 req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted
-SKU-06-A01,流水解析（30）,30/30,30,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A02,1:1 匹配,30/30,30,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A03,未达行,0,0,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A04,底稿 sheet,3,3,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A05,CAMT.053 公开样本行,11,11,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A06,CAMT 余额恒等式,1/1,1,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A07,MT940 公开样本行,5,5,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A08,IBAN ISO 13616 mod-97,1/1,1,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A09,CAMT.054 通知行,2,2,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-SKU-06-A10,CAMT.056 取消请求,1,1,scripts/acceptance.mjs,62d9f115b1d153760e0c1cd9e16feaecad86e73030f4f8528b86f3c4ed6306a0,true,public/synthetic,false
-PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,0bd74aa5a2f1c72f8a8a5b409c8795c3cc1a0645234bf63510127a516f3b6e91,true,synthetic/quickstart,true
+SKU-06-A01,流水解析（30）,30/30,30,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A02,1:1 匹配,30/30,30,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A03,未达行,0,0,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A04,底稿 sheet,3,3,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A05,CAMT.053 公开样本行,11,11,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A06,CAMT 余额恒等式,1/1,1,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A07,MT940 公开样本行,5,5,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A08,IBAN ISO 13616 mod-97,1/1,1,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A09,CAMT.054 通知行,2,2,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+SKU-06-A10,CAMT.056 取消请求,1,1,scripts/acceptance.mjs,fed5a15e2efb748cb63deb48b199d6f82f4d0ff7136dedbac90c1a1e48b91356,true,public/synthetic,false
+PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,fedfd6e180c1e3eb81a91f12156a5af53f198f2332b483459427307d39663b6f,true,synthetic/quickstart,true

@@ -30,10 +30,20 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0
 dsh plugin --profile <profile> add dsh-bankrec
 ```
 
+### Try this first after install
+
+> 帮我用自带样例跑一次银行流水对账，告诉我匹配了几笔、还有哪几笔没对上，并导出三张表的底稿。
+
+*(Bundled sample: `samples/quickstart/input`)*
+
+
 2. Verify registration and run the bundled quickstart fixture:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-bankrec
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-bankrec
 node samples/quickstart/run.mjs
 ```
 
