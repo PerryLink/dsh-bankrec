@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 
-const tree = JSON.parse(execFileSync('pnpm', ['list', '--prod', '--json', '--depth=Infinity'], { encoding: 'utf8' }))
+const tree = JSON.parse(execFileSync('pnpm', ['list', '--prod', '--json', '--depth=Infinity'], { encoding: 'utf8', windowsHide: true, shell: process.platform === 'win32' }))
 const root = tree[0]
 const components = new Map()
 
